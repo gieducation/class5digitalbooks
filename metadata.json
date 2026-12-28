@@ -1,0 +1,6 @@
+{
+  "name": "డిజిటల్ మన బడి — 5వ తరగతి",
+  "description": "MPMPS School Dagguluru low-size offline-first PWA for AP SCERT Class 5 (తెలుగు, English, Maths, EVS) with integrated Semester 2 (and Semester 1 ready) Textbook and Workbook activities, voice read-aloud, quizzes, Desa Geethalu, Great Personalities, and Student ID Card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

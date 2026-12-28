@@ -1,0 +1,132 @@
+import type {UnitLesson} from '../../types/curriculum';
+
+export const teC5L09Wb: UnitLesson = {
+  id: 'te-c5-l09',
+  subject: 'telugu',
+  semester: 'sem2',
+  number: 'పాఠం 9',
+  title: 'తరిగొండ వేంగమాంబ',
+  subtitle: 'స్త్రీ శక్తి · జాతీయాలు & వాక్యాలు (పే. 37–48)',
+  month: 'ఫిబ్రవరి',
+  pages: '37–48',
+  focusBadge: 'జాతీయాలు & వాక్యాలు',
+  lang: 'te-IN',
+  steps: [
+    {
+      id: 'match-idioms',
+      label: 'జాతీయాల జత',
+      emoji: '🧩',
+      block: {
+        type: 'match',
+        title: 'జాతీయాలు జతపరచండి (పేజీ 43)',
+        instruction: 'ఎడమ భాగాన్ని కుడి భాగంతో జత చేసి సరైన జాతీయాన్ని రూపొందించండి.',
+        pairs: [
+          {id: 'i1', left: 'కాకి', right: 'గోల'},
+          {id: 'i2', left: 'తలలో', right: 'నాలుక'},
+          {id: 'i3', left: 'నీళ్ళు', right: 'నమలడం'},
+          {id: 'i4', left: 'గోడమీద', right: 'పిల్లి'},
+          {id: 'i5', left: 'కాళ్ళకు', right: 'బుద్ధిచెప్పు'},
+        ],
+      },
+    },
+    {
+      id: 'match-meanings',
+      label: 'అర్థాల జత',
+      emoji: '📖',
+      block: {
+        type: 'match',
+        title: 'పదాలు – అర్థాలు జతపరచండి (పేజీ 40)',
+        instruction: 'సరైన అర్థంతో జత చేయండి.',
+        image: '/images/class5/telugu/l09-writing.webp',
+        pairs: [
+          {id: 'm1', left: 'శతాబ్దం', right: 'వంద సంవత్సరాలు'},
+          {id: 'm2', left: 'పాటవం', right: 'సామర్థ్యం'},
+          {id: 'm3', left: 'ద్విపద', right: 'రెండు పాదాల పద్యం'},
+          {id: 'm4', left: 'కట్టుబాట్లు', right: 'నిబంధనలు'},
+          {id: 'm5', left: 'సిద్ధహస్తురాలు', right: 'నేర్పరి'},
+        ],
+      },
+    },
+    {
+      id: 'sort-sentences',
+      label: 'వాక్య భేదాలు',
+      emoji: '📝',
+      block: {
+        type: 'sort',
+        title: 'వాక్యాలను వర్గీకరించండి (పేజీ 44)',
+        instruction: 'క్రియాసహిత, క్రియారహిత, సంశ్లిష్ట, సంయుక్త వాక్యాలను వేరు చేయండి.',
+        image: '/images/class5/telugu/l09-baby.webp',
+        buckets: [
+          {id: 'with-verb', label: 'క్రియాసహిత సామాన్య'},
+          {id: 'no-verb', label: 'క్రియారహిత సామాన్య'},
+          {id: 'complex', label: 'సంశ్లిష్ట వాక్యం'},
+          {id: 'compound', label: 'సంయుక్త వాక్యం'},
+        ],
+        items: [
+          {id: 's1', label: 'పాప పాలు తాగుతుంది.', bucketId: 'with-verb'},
+          {id: 's2', label: 'లలిత పాట పాడింది.', bucketId: 'with-verb'},
+          {id: 's3', label: 'వాడు నా తమ్ముడు.', bucketId: 'no-verb'},
+          {id: 's4', label: 'సౌజన్య చాలా తెలివైనది, చురుకైనది.', bucketId: 'no-verb'},
+          {id: 's5', label: 'సుమంత్ పాఠం చదివి, అన్నం తిని, నిద్రపోయాడు.', bucketId: 'complex'},
+          {id: 's6', label: 'బలరాం సంతకు వెళ్ళి, కూరగాయలు తెచ్చాడు.', bucketId: 'complex'},
+          {id: 's7', label: 'ఎండ ఎక్కువగా ఉంది కాబట్టి నేను గొడుగును తీసుకెళ్ళాను.', bucketId: 'compound'},
+          {id: 's8', label: 'మనోజ్ కబడ్డీ మరియు క్రికెట్ ఆడాడు.', bucketId: 'compound'},
+        ],
+      },
+    },
+    {
+      id: 'quiz-l09',
+      label: 'క్విజ్',
+      emoji: '✅',
+      block: {
+        type: 'quiz',
+        title: 'తరిగొండ వేంగమాంబ — పూర్తి క్విజ్ (పే. 37–48)',
+        image: '/images/class5/telugu/l09-teaching.webp',
+        questions: [
+          {
+            id: 'q1',
+            prompt: '‘కట్టుబాట్లు’ అనే పదానికి సరైన అర్థం ఏది?',
+            options: ['అంతరాలు', 'నిబంధనలు', 'విచారణలు', 'శిక్షలు'],
+            correctIndex: 1,
+          },
+          {
+            id: 'q2',
+            prompt: 'ప్రథమ మహిళా ఉపాధ్యాయిని ఎవరు?',
+            options: ['సావిత్రిబాయి ఫూలే', 'సరోజినీనాయుడు', 'కస్తూర్బాగాంధీ', 'అతుకూరి మొల్ల'],
+            correctIndex: 0,
+          },
+          {
+            id: 'q3',
+            prompt: '‘భారత కోకిల’ అని ఎవరిని పిలుస్తారు?',
+            options: ['సావిత్రిబాయి ఫూలే', 'సరోజినీనాయుడు', 'అతుకూరి మొల్ల', 'వేంగమాంబ'],
+            correctIndex: 1,
+          },
+          {
+            id: 'q4',
+            prompt: 'తరిగొండ వేంగమాంబ నియమించిన ఎనిమిది మంది రాతగాళ్ళను ఏమంటారు?',
+            options: ['అష్టదిగ్గజాలు', 'అష్టఘంటాలు', 'నవరత్నాలు', 'పంచరత్నాలు'],
+            correctIndex: 1,
+          },
+          {
+            id: 'q5',
+            prompt: '‘మొసలి ____’ — జాతీయాన్ని పూర్తి చేయండి.',
+            options: ['అన్నం', 'సున్నం', 'కన్నీరు', 'పన్నీరు'],
+            correctIndex: 2,
+          },
+          {
+            id: 'q6',
+            prompt: '‘ఆదికవి’, ‘వాగనుశాసనుడు’ అనే బిరుదులు ఎవరికి ఉన్నాయి?',
+            options: ['తిక్కన', 'నన్నయ', 'ఎర్రన', 'వేమన'],
+            correctIndex: 1,
+          },
+          {
+            id: 'q7',
+            prompt: '‘ద్విపద’ అనే పదానికి బహువచనం ఏది?',
+            options: ['ద్విపదలు', 'ద్విపదము', 'ద్విపదాలు', 'ద్విపదరం'],
+            correctIndex: 0,
+          },
+        ],
+      },
+    },
+  ],
+};
