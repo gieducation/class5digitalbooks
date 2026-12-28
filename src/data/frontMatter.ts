@@ -41,15 +41,17 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     title: '5వ తరగతి · సెమిస్టర్ – 2 (భాషలు)',
     subtitle: 'తెలుగు వికాసం – 5 · English – Blossoms – 5 · Hindi Varnamala',
     image: '/images/class5/front/cover-languages.webp',
+    secondaryImage: '/images/class5/front/cover-wb-languages.webp',
+    secondaryCaption: 'సాధన (Workbook) — Class 5 Languages Semester–2 · తెలుగు వికాసం (1–54), English Blossoms (55–113), Hindi Varnamala (114–128).',
     speakLang: 'te-IN',
     paragraphs: [
-      'ఆంధ్రప్రదేశ్ ప్రభుత్వ పాఠశాల విద్యాశాఖ — సమగ్ర శిక్ష & SCERT AP (LEAP) 5వ తరగతి సెమిస్టర్ 2 భాషల పాఠ్యపుస్తకం.',
+      'ఆంధ్రప్రదేశ్ ప్రభుత్వ పాఠశాల విద్యాశాఖ — సమగ్ర శిక్ష & SCERT AP (LEAP) 5వ తరగతి సెమిస్టర్ 2 భాషల పాఠ్యపుస్తకం మరియు సాధన పుస్తకం (Workbook).',
       'ప్రచురణ: సమగ్ర శిక్ష & SCERT, ఆంధ్రప్రదేశ్ ప్రభుత్వం, అమరావతి.',
     ],
     subjectTable: [
-      {sno: '1', subject: 'తెలుగు వికాసం – 5', pages: '1 – 60'},
-      {sno: '2', subject: 'ENGLISH – BLOSSOMS – 5', pages: '61 – 132'},
-      {sno: '3', subject: 'HINDI VARNAMALA', pages: '133 – 146'},
+      {sno: '1', subject: 'తెలుగు వికాసం – 5 (TB / WB)', pages: '1 – 60 / 1 – 54'},
+      {sno: '2', subject: 'ENGLISH – BLOSSOMS – 5 (TB / WB)', pages: '61 – 132 / 55 – 113'},
+      {sno: '3', subject: 'HINDI VARNAMALA (TB / WB)', pages: '133 – 146 / 114 – 128'},
     ],
   },
   {
@@ -222,7 +224,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       {sno: '9', title: 'తరిగొండ వేంగమాంబ', focus: 'స్త్రీ శక్తి · వ్యాసం', month: 'ఫిబ్రవరి', page: '37–48', lessonId: 'te-c5-l09'},
       {sno: '10', title: 'మంచి బహుమతి', focus: 'పఠనాభిలాష · సంభాషణ', month: 'మార్చి', page: '49–59', lessonId: 'te-c5-l10'},
     ],
-    indexNote: 'తెలుగు వికాసం – 5వ తరగతి సెమిస్టర్ 2 పూర్తి పాఠాలు (పేజీలు 1–59) మరియు భావనా పటం (పేజీ 60) సిద్ధంగా ఉన్నాయి.',
+    indexNote: 'తెలుగు వికాసం – 5వ తరగతి సెమిస్టర్ 2 పూర్తి పాఠ్యపుస్తకం (TB: 1–60), సాధన పుస్తకం (WB: 2–52 — పాఠాలు 6–10 అన్నీ పూర్తి) మరియు అపోహల పోస్టర్లు (53–54) సిద్ధంగా ఉన్నాయి.',
   },
   {
     id: 'goals',
@@ -279,7 +281,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       {sno: '9', title: 'Revision', focus: 'Year-end practice', month: 'Mar – Apr', page: '—'},
       {sno: '10', title: 'Mind Map', focus: 'CG-1 to CG-4 overview (see Mind Map tab)', month: '—', page: '132'},
     ],
-    indexNote: 'All Class 5 Semester 2 English units (Units 5–8, pp. 63–131), Mind Map (p. 132), and Hindi Varnamala — अंकुर (pp. 133–146) are complete!',
+    indexNote: 'All Class 5 Semester 2 English TB units (pp. 63–131), WB Worksheets 5.1–8.9 + Check Points 3 & 4 (WB pp. 56–111), Misconception Posters (pp. 112–113), Mind Map (p. 132), and Hindi Varnamala TB + WB are complete!',
   },
   {
     id: 'en-goals',
@@ -365,6 +367,12 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       {image: '/images/class5/hindi/p144-words-2.webp', caption: 'Page 144 · इ, ई, उ, ऊ मात्रा शब्द — किताब, किसान, चिड़िया, दीदी, नीम, चीता, दुकान, मुकुट, गुलाब, सूरज, झूला, कूड़ा'},
       {image: '/images/class5/hindi/p145-words-3.webp', caption: 'Page 145 · ऋ, ए, ऐ, ओ मात्रा शब्द — वृत्त, पृथ्वी, कृषी, लेखक, देश, खेत, कैमरा, मैना, सैनिक, टोपी, ओखली, पोशाक'},
       {image: '/images/class5/hindi/p146-words-4.webp', caption: 'Page 146 · औ, अं, अः मात्रा शब्द — कौआ, लौकी, तौलिया, पतंग, शंख, बंदर, नमः, तपः, हलः'},
+      {image: '/images/class5/hindi/wb/p114.webp', caption: 'WB Page 114 · Hindi Work Book — वर्णमाला Tracing (स्वर & व्यंजन)'},
+      {image: '/images/class5/hindi/wb/p115.webp', caption: 'WB Page 115 · बारहखड़ी (గుణింతాలు) Tracing Sample — क, ख, ग (full k–jña across WB pp. 115–128)'},
+      {image: '/images/class5/hindi/wb/p117.webp', caption: 'WB Page 117 · Before/After Matra Boxes, Match (गाय, मीन, कर, चित्र, दूध) & Word Fill (किताब, गुलाब, सूरज, दुकान, पतंग)'},
+      {image: '/images/class5/hindi/wb/p120.webp', caption: 'WB Page 120 · र Matra Matching & Hindi→Telugu Picture Words (घर, फल, वन, घास, दाल, चीता, मुकुट, टोपी, देश)'},
+      {image: '/images/class5/hindi/wb/p123.webp', caption: 'WB Page 123 · Add आ (ा), इ (ि), उ (ु) Matras — कार, खाना, गाय, घास | चित्र, दिशा, सिर, पिन | सुई, पुल, गुरु, खुश'},
+      {image: '/images/class5/hindi/wb/p126.webp', caption: 'WB Page 126 · Connect-the-Dots by बारहखड़ी & Colour (Monkey, Fox, Rabbit)'},
     ],
   },
   {
