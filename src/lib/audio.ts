@@ -198,14 +198,84 @@ function clearPauseTimer(): void {
   }
 }
 
+const PREFERRED_VOICE_HINTS = [
+  'google',
+  'natural',
+  'neural',
+  'enhanced',
+  'premium',
+  'shruti',
+  'neerja',
+  'heera',
+  'veena',
+  'kajal',
+  'aditi',
+  'lekha',
+  'samantha',
+  'aria',
+  'jenny',
+  'zira',
+];
+
+function scoreVoice(voice: SpeechSynthesisVoice, lang: 'te-IN' | 'en-IN'): number {
+  const vLang = voice.lang.toLowerCase();
+  const targetLang = lang.toLowerCase();
+  const targetPrefix = lang.startsWith('te') ? 'te' : 'en';
+  const vName = voice.name.toLowerCase();
+
+  let score = 0;
+  if (vLang === targetLang) {
+    score += 100;
+  } else if (targetPrefix === 'en' && (vLang === 'en-gb' || vLang === 'en-us')) {
+    score += 65;
+  } else if (vLang.startsWith(targetPrefix)) {
+    score += 50;
+  } else {
+    return -1;
+  }
+
+  // Prefer natural, clear, child-friendly voices when multiple options exist.
+  if (PREFERRED_VOICE_HINTS.some((hint) => vName.includes(hint))) {
+    score += 20;
+  }
+  if (vName.includes('female') || vName.includes('woman') || vName.includes('girl')) {
+    score += 8;
+  }
+  // Prefer local offline-capable voices slightly on mobile devices for zero latency.
+  if (voice.localService) {
+    score += 5;
+  }
+  return score;
+}
+
 function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
   const voices = window.speechSynthesis.getVoices();
-  const targetPrefix = lang.startsWith('te') ? 'te' : 'en';
-  return (
-    voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix))
-  );
+  let best: SpeechSynthesisVoice | undefined;
+  let bestScore = -1;
+  for (const voice of voices) {
+    const score = scoreVoice(voice, lang);
+    if (score > bestScore) {
+      bestScore = score;
+      best = voice;
+    }
+  }
+  return best;
+}
+
+function applyPreservesPitch(el: HTMLAudioElement): void {
+  const media = el as HTMLAudioElement & {
+    preservesPitch?: boolean;
+    mozPreservesPitch?: boolean;
+    webkitPreservesPitch?: boolean;
+  };
+  try {
+    if ('preservesPitch' in media) media.preservesPitch = true;
+    if ('mozPreservesPitch' in media) media.mozPreservesPitch = true;
+    if ('webkitPreservesPitch' in media) media.webkitPreservesPitch = true;
+  } catch {
+    // Ignore browser quirks
+  }
 }
 
 function attachGlobalLifecycleListeners(): void {
@@ -300,7 +370,8 @@ function speakChunkAt(index: number, activeSession: number): void {
     utter.lang = match ? match.lang : currentLang;
     if (match) utter.voice = match;
     utter.rate = currentRate;
-    utter.pitch = 1.05;
+    // Slightly warmer, clearer pitch that feels friendly for primary school kids.
+    utter.pitch = currentLang.startsWith('te') ? 1.1 : 1.08;
 
     utter.onend = () => {
       if (activeSession !== sessionId) return;
@@ -590,6 +661,7 @@ function startAudioFile(
     const audio = new Audio(audioSrc);
     audio.preload = 'auto';
     audio.playbackRate = currentRate;
+    applyPreservesPitch(audio);
     activeAudio = audio;
     activeAudioSrc = audioSrc;
 
