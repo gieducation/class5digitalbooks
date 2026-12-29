@@ -1,0 +1,180 @@
+import {bi} from '../../lib/bilingual';
+import type {TextbookLesson} from '../../types/textbook';
+
+export const evsC5L07Tb: TextbookLesson = {
+  id: 'evs-c5-l07',
+  subject: 'evs',
+  semester: 'sem2',
+  number: 'Lesson 7',
+  title: bi('Our Government', 'మన ప్రభుత్వం'),
+  subtitle: bi(
+    'Democracy & Republic · Three Organs · Central, State & Local Govt · Rural/Urban Bodies · Citizens’ Responsibilities',
+    'ప్రజాస్వామ్యం & గణతంత్రం · మూడు అంగాలు · కేంద్ర, రాష్ట్ర, స్థానిక ప్రభుత్వాలు · పౌరుల బాధ్యతలు',
+  ),
+  pages: '186–207',
+  focusBadge: 'CG-1 · CG-4',
+  lang: 'en-IN',
+  partStatus: 'complete',
+  steps: [
+    {
+      id: 'tb-l07-opener',
+      label: bi('School & Past', 'పాఠశాల & చరిత్ర'),
+      emoji: '🏫',
+      card: {
+        type: 'listen-story',
+        title: bi('Lesson 7: Our Government — Opener (Pages 186–187)', 'పాఠం 7: మన ప్రభుత్వం — పరిచయం (పేజీలు 186–187)'),
+        image: '/images/class5/evs/l07-school-facilities.webp',
+        imageAlt: 'Government primary school with classrooms, mid-day meals, drinking water and handwashing',
+        prompts: [
+          bi('Observe the picture: Classrooms, mid-day meals, clean drinking water, handwashing & textbooks — the government provides these facilities!', 'చిత్రాన్ని చూడండి: తరగతి గదులు, మధ్యాహ్న భోజనం, తాగునీరు, పుస్తకాలు — ఇవన్నీ ప్రభుత్వం అందిస్తుంది!'),
+          bi('A long time ago India was ruled by kings & queens. Later the British entered through the East India Company and ruled India.', 'పూర్వం రాజులు పాలించారు. తర్వాత బ్రిటిష్ వారు ఈస్ట్ ఇండియా కంపెనీ ద్వారా దేశాన్ని పాలించారు.'),
+          bi('After many freedom fighters’ sacrifices, India got Independence on 15th August 1947! (We celebrate Independence Day every year.)', 'ఎంతోమంది త్యాగాల ఫలితంగా 1947 ఆగస్టు 15న భారతదేశానికి స్వాతంత్ర్యం వచ్చింది!'),
+          bi('Learning Outcomes: Explain government & its importance (CG-1) · Identify 3 organs (CG-1) · Differentiate Central, State & Local govts (CG-1) · Elections & citizen responsibilities (CG-4).', 'అభ్యసన ఫలితాలు: ప్రభుత్వం, 3 అంగాలు, కేంద్ర-రాష్ట్ర-స్థానిక ప్రభుత్వాలు, ఎన్నికలు, పౌరుల బాధ్యతలు.'),
+        ],
+      },
+    },
+    {
+      id: 'tb-l07-democracy',
+      label: bi('Democracy & Rules', 'ప్రజాస్వామ్యం & నియమాలు'),
+      emoji: '🚦',
+      card: {
+        type: 'listen-story',
+        title: bi('Democracy, Republic, Society & Traffic Rules (Pages 188–189)', 'ప్రజాస్వామ్యం, గణతంత్రం, సమాజం & ట్రాఫిక్ నియమాలు (పేజీలు 188–189)'),
+        image: '/images/class5/evs/l07-traffic-rules.webp',
+        imageAlt: 'Comparison showing chaotic road without traffic rules versus safe road following traffic rules',
+        prompts: [
+          bi('Democracy: People elect their own leaders to run the government. Republic: The President (head of the nation) is also elected — not hereditary!', 'ప్రజాస్వామ్యం: ప్రజలే తమ నాయకులను ఎన్నుకుంటారు. గణతంత్రం: రాష్ట్రపతి పదవి వారసత్వం కాదు — ఎన్నికైన పదవి!'),
+          bi('Our country is run by the Constitution, which gives equal rights to all citizens.', 'రాజ్యాంగం అందరు పౌరులకు సమాన హక్కులను కల్పిస్తుంది.'),
+          bi('Think & Discuss: Imagine a cricket match played without any rules! Society works smoothly only when everyone follows rules.', 'ఆలోచించి చర్చించండి: నియమాలు లేకుండా క్రికెట్ మ్యాచ్ ఎలా ఉంటుంది? సమాజం కూడా నియమాలతోనే సజావుగా నడుస్తుంది.'),
+          bi('Picture Comparison: Without traffic rules → chaos & accidents. Following traffic rules → safe roads & happy citizens! Government is the system elected to make & enforce rules.', 'ట్రాఫిక్ నియమాలు పాటిస్తే రహదారులు సురక్షితంగా ఉంటాయి. నియమాలు చేసి అమలు చేసే వ్యవస్థే ప్రభుత్వం.'),
+        ],
+      },
+    },
+    {
+      id: 'tb-l07-organs',
+      label: bi('Three Organs', 'మూడు అంగాలు'),
+      emoji: '⚖️',
+      card: {
+        type: 'listen-story',
+        title: bi('Three Organs of Government (Pages 190–191)', 'ప్రభుత్వం యొక్క మూడు ప్రధాన అంగాలు (పేజీలు 190–191)'),
+        image: '/images/class5/evs/l07-three-organs.webp',
+        imageAlt: 'Three organs of Indian Government: Legislature makes laws, Executive implements laws, Judiciary upholds laws',
+        prompts: [
+          bi('1. Legislature (శాసన నిర్మాణ శాఖ): Makes the laws for the country and state.', '1. శాసన నిర్మాణ శాఖ: చట్టాలను రూపొందిస్తుంది.'),
+          bi('2. Executive (కార్యనిర్వాహక శాఖ): Implements and carries out the laws.', '2. కార్యనిర్వాహక శాఖ: చట్టాలను అమలు చేస్తుంది.'),
+          bi('3. Judiciary (న్యాయశాఖ): Upholds the laws and gives justice to everyone.', '3. న్యాయశాఖ: చట్టాలను పరిరక్షిస్తుంది, న్యాయం అందిస్తుంది.'),
+          bi('A good government builds schools & hospitals, lays roads, provides clean water, helps the poor, and supports people during disasters like floods and earthquakes.', 'మంచి ప్రభుత్వం పాఠశాలలు, ఆసుపత్రులు, రోడ్లు, తాగునీరు అందిస్తుంది మరియు విపత్తుల సమయంలో ఆదుకుంటుంది.'),
+        ],
+      },
+    },
+    {
+      id: 'tb-l07-levels',
+      label: bi('Three Levels', 'మూడు స్థాయిలు'),
+      emoji: '🇮🇳',
+      card: {
+        type: 'listen-story',
+        title: bi('Levels of Indian Government — 28 States & 8 UTs (Pages 190–191)', 'భారత ప్రభుత్వ వ్యవస్థ — 28 రాష్ట్రాలు & 8 కేంద్రపాలిత ప్రాంతాలు (పేజీలు 190–191)'),
+        image: '/images/class5/evs/l07-levels-circle.webp',
+        imageAlt: 'Concentric circles showing Central Government, State Government and Local Government',
+        prompts: [
+          bi('India has 28 States and 8 Union Territories!', 'భారతదేశంలో 28 రాష్ట్రాలు మరియు 8 కేంద్రపాలిత ప్రాంతాలు ఉన్నాయి!'),
+          bi('1. National Level — Central Government (makes laws for the whole country).', '1. జాతీయ స్థాయి — కేంద్ర ప్రభుత్వం.'),
+          bi('2. State Level — State Government (looks after each state).', '2. రాష్ట్ర స్థాయి — రాష్ట్ర ప్రభుత్వం.'),
+          bi('3. Local Level — Local Government (villages, towns & cities).', '3. స్థానిక స్థాయి — స్థానిక ప్రభుత్వం.'),
+        ],
+      },
+    },
+    {
+      id: 'tb-l07-central-state',
+      label: bi('Central & State', 'కేంద్ర & రాష్ట్ర'),
+      emoji: '🏛️',
+      card: {
+        type: 'listen-story',
+        title: bi('Central Government & State Government (Pages 192–193)', 'కేంద్ర ప్రభుత్వం & రాష్ట్ర ప్రభుత్వం (పేజీలు 192–193)'),
+        image: '/images/class5/evs/l07-parliament.webp',
+        imageAlt: 'Parliament building of India in New Delhi',
+        prompts: [
+          bi('Central Government: Parliament has Lok Sabha (543 MPs elected by citizens aged 18+) and Rajya Sabha. Prime Minister = head of govt; President = head of nation. Capital: New Delhi.', 'కేంద్ర ప్రభుత్వం: పార్లమెంట్‌లో లోక్‌సభ (543 MPలు), రాజ్యసభ ఉంటాయి. ప్రధాని ప్రభుత్వ అధిపతి; రాష్ట్రపతి దేశాధినేత. రాజధాని: న్యూఢిల్లీ.'),
+          bi('Central Govt functions: Makes national laws, protects the country, maintains peace & order, works for national development & welfare.', 'కేంద్ర విధులు: దేశవ్యాప్త చట్టాలు, దేశ రక్షణ, శాంతిభద్రతలు, అభివృద్ధి & సంక్షేమం.'),
+          bi('State Government (Andhra Pradesh): 175 MLAs elected by people. Governor = head of state (appointed by President for 5 years); Chief Minister = head of state govt.', 'రాష్ట్ర ప్రభుత్వం (ఆంధ్రప్రదేశ్): 175 ఎమ్మెల్యేలు. గవర్నర్ రాష్ట్రాధిపతి (5 ఏళ్లు); ముఖ్యమంత్రి ప్రభుత్వాధిపతి.'),
+          bi('State Govt looks after law & order, agriculture, education, public health, and sanitation.', 'రాష్ట్రం శాంతిభద్రతలు, వ్యవసాయం, విద్య, ఆరోగ్యం, పారిశుద్ధ్యాన్ని చూసుకుంటుంది.'),
+        ],
+      },
+    },
+    {
+      id: 'tb-l07-rural-mandal',
+      label: bi('Rural & Mandal', 'గ్రామీణ & మండల'),
+      emoji: '🏥',
+      card: {
+        type: 'listen-story',
+        title: bi('Rural Local Bodies & Mandal Institutions (Pages 194–199)', 'గ్రామీణ స్థానిక ప్రభుత్వాలు & మండల సంస్థలు (పేజీలు 194–199)'),
+        image: '/images/class5/evs/l07-mandal-institutions.webp',
+        imageAlt: 'Mandal Parishad Office, Primary Health Centre with 108 ambulance, Police Station and Tahsildar Office',
+        prompts: [
+          bi('3 Rural Levels: A) Gram Panchayat (Sarpanch + ward members, 5 yrs) · B) Mandal Parishad (MPTC members elect MPP, 5 yrs) · C) Zilla Parishad (ZPTC members elect Chairperson; District Collector supervises).', 'గ్రామీణ 3 స్థాయిలు: ఎ) గ్రామ పంచాయతీ (సర్పంచ్, 5 ఏళ్లు) · బి) మండల పరిషత్ (MPTC/MPP) · సి) జిల్లా పరిషత్ (ZPTC/చైర్‌పర్సన్, కలెక్టర్).'),
+          bi('Do You Know! MPTC = Mandal Parishad Territorial Constituency · ZPTC = Zilla Parishad Territorial Constituency.', 'మీకు తెలుసా! MPTC = మండల పరిషత్ ప్రాదేశిక నియోజకవర్గం · ZPTC = జిల్లా పరిషత్ ప్రాదేశిక నియోజకవర్గం.'),
+          bi('Mandal Institutions: 1) PHC (free treatment, vaccines, 108 ambulance) · 2) Police Station (law, safety, traffic) · 3) Tahsildar Office (land records, caste/income certificates, pattadar passbooks) · 4) MPDO Office (development works) · 5) MEO Office (schools & education).', 'మండల సంస్థలు: PHC (108), పోలీస్ స్టేషన్, తహసీల్దార్ కార్యాలయం, MPDO కార్యాలయం, MEO కార్యాలయం.'),
+          bi('Let us Do (pp. 198–200): Visit your village Sarpanch with elders/teachers and ask: 1) Main development works? 2) How are priorities decided? 3) Facilities provided in the village?', 'మనం చేద్దాం: మీ గ్రామ సర్పంచ్‌ను కలిసి అభివృద్ధి పనులు మరియు సౌకర్యాల గురించి అడగండి.'),
+        ],
+      },
+    },
+    {
+      id: 'tb-l07-urban-functions',
+      label: bi('Urban & Functions', 'పట్టణ & విధులు'),
+      emoji: '🏙️',
+      card: {
+        type: 'listen-story',
+        title: bi('Urban Bodies, Functions & Citizen Duties (Pages 200–203)', 'పట్టణ స్థానిక సంస్థలు, విధులు & పౌరుల బాధ్యతలు (పేజీలు 200–203)'),
+        image: '/images/class5/evs/l07-local-functions.webp',
+        imageAlt: 'Flowchart showing seven functions of rural and urban local bodies',
+        prompts: [
+          bi('Urban Local Bodies: 1) Municipalities (towns — Councillors elect Chairperson) · 2) Municipal Corporations (cities — Corporators elect Mayor).', 'పట్టణ స్థానిక సంస్థలు: 1) మున్సిపాలిటీ (కౌన్సిలర్లు/చైర్‌పర్సన్) · 2) మున్సిపల్ కార్పొరేషన్ (కార్పొరేటర్లు/మేయర్).'),
+          bi('7 Functions of Local Bodies: Cleaning garbage · Street lights · Birth & death registration · Parks & residential areas · Dispensaries & hospitals · Roads construction/repairs · Safe drinking water!', 'స్థానిక సంస్థల 7 విధులు: చెత్త శుభ్రం · వీధి దీపాలు · జనన-మరణ నమోదు · పార్కులు · ఆసుపత్రులు · రోడ్ల నిర్మాణం · రక్షిత తాగునీరు!'),
+          bi('Roads Responsibility: Within GP → Gram Panchayat · Between villages in a mandal → Mandal Parishad · Between mandals → Zilla Parishad.', 'రోడ్ల బాధ్యత: గ్రామంలో → గ్రామ పంచాయతీ · గ్రామాల మధ్య → మండల పరిషత్ · మండలాల మధ్య → జిల్లా పరిషత్.'),
+          bi('6 Citizen Responsibilities: 1) Voting · 2) Following laws · 3) Respecting Constitution · 4) Participating in public life · 5) Paying taxes · 6) Protecting public property & environment.', 'పౌరుల 6 బాధ్యతలు: ఓటు వేయడం · చట్టాలను పాటించడం · రాజ్యాంగ గౌరవం · ప్రజా జీవితం · పన్నులు · ప్రజా ఆస్తి & పర్యావరణ రక్షణ.'),
+          bi('Key Words: Government, Democracy, Republic, Constitution, Legislature, Executive, Judiciary, Election, Citizens, Society, Tax, Representative, Welfare.', 'కీలక పదాలు: ప్రభుత్వం, ప్రజాస్వామ్యం, గణతంత్రం, రాజ్యాంగం, ఎన్నిక, పౌరులు, పన్ను, సంక్షేమం.'),
+        ],
+      },
+    },
+    {
+      id: 'tb-l07-iyl',
+      label: bi('Improve Learning', 'అభ్యాసాన్ని మెరుగుపరచు'),
+      emoji: '⭐',
+      card: {
+        type: 'tb-check',
+        title: bi('Improve Your Learning — All 15 Questions (Pages 204–207)', 'మీ అభ్యసనాన్ని మెరుగుపరచుకోండి — 15 ప్రశ్నలు (పేజీలు 204–207)'),
+        subtitle: bi('MCQs, short answers, AP education & Sarpanch activity', 'బహుళ ఎంపిక, సంక్షిప్త సమాధానాలు & సర్పంచ్ ప్రాజెక్టు'),
+        items: [
+          {
+            kind: 'reveal-answer',
+            id: 'l07-q1-3',
+            number: 1,
+            prompt: bi('MCQs: 1) States & UTs in India today? · 2) Date of Independence? · 3) Minimum voting age?', '1) రాష్ట్రాలు & కేంద్రపాలిత ప్రాంతాలు? · 2) స్వాతంత్ర్య దినం? · 3) కనీస ఓటింగ్ వయస్సు?'),
+            answer: bi('1) D) 28, 8 · 2) B) 15th August 1947 · 3) C) 18.', '1) D) 28, 8 · 2) B) 15 ఆగస్టు 1947 · 3) C) 18.'),
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'l07-q4-6',
+            number: 2,
+            prompt: bi('4) Why is India a republic? · 5) Capital of AP? · 6) Govt making national laws?', '4) గణతంత్ర దేశం అని ఎందుకు? · 5) AP రాజధాని? · 6) దేశవ్యాప్త చట్టాలు చేసే ప్రభుత్వం?'),
+            answer: bi('4) Our head of nation (President) is elected, not hereditary. · 5) Amaravati · 6) Central Government.', '4) రాష్ట్రపతి ఎన్నికవుతారు · 5) అమరావతి · 6) కేంద్ర ప్రభుత్వం.'),
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'l07-q7-9',
+            number: 3,
+            prompt: bi('7) Two examples of govt ensuring health? · 8) Compare rural & urban local bodies. · 9) Why are taxes necessary?', '7) ఆరోగ్య సేవలకు 2 ఉదాహరణలు? · 8) గ్రామీణ vs పట్టణ సంస్థలు · 9) పన్నులు ఎందుకు అవసరం?'),
+            answer: bi('7) PHC free treatment/vaccination & 108 ambulance service. · 8) Rural: GP/Mandal/Zilla Parishad (Sarpanch, MPP, Chairperson) · Urban: Municipality/Corporation (Chairperson, Mayor). · 9) Taxes pay for schools, roads, hospitals, water & safety!', '7) PHC ఉచిత వైద్యం, టీకాలు & 108. · 8) గ్రామీణ: GP/మండల/జిల్లా · పట్టణ: మున్సిపాలిటీ/కార్పొరేషన్. · 9) ప్రజా సేవల కోసం పన్నులు అవసరం!'),
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'l07-q10-15',
+            number: 4,
+            prompt: bi('10) Damaging a public park violates which duty? · 11–15) Welfare support, Levels chart, Gram Panchayat speech, AP education programmes, 4 Sarpanch projects.', '10) పార్కు ధ్వంసం చేయడం ఏ బాధ్యత ఉల్లంఘన? · 11–15) సంక్షేమం, చార్టు, ప్రసంగం, AP విద్యా పథకాలు, 4 సర్పంచ్ ప్రాజెక్టులు.'),
+            answer: bi('10) Protecting public property & the environment! · 15) Example 4 Sarpanch projects: Safe drinking water, CC roads & drains, street lights & waste management, park & library for children.', '10) ప్రజా ఆస్తి & పర్యావరణ రక్షణ! · 15) ఉదా: రక్షిత తాగునీరు, రోడ్లు-కాలువలు, వీధి దీపాలు, పార్కు/గ్రంథాలయం.'),
+          },
+        ],
+      },
+    },
+  ],
+};
