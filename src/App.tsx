@@ -10,15 +10,12 @@ import {EVS_LESSONS, EVS_MISCONCEPTIONS} from './data/evs';
 import {MATHS_LESSONS, MATHS_MISCONCEPTIONS} from './data/maths';
 import {TELUGU_LESSONS, TELUGU_MISCONCEPTIONS} from './data/telugu';
 import {getTextbookLesson} from './data/textbookIndex';
-import {useSpeechState} from './hooks/useSpeechState';
 import {
-  cycleSpeechRate,
   getAvailableVoices,
   isAppMuted,
   setAppMuted,
   playChime,
   stopSpeech,
-  type SpeechRate,
 } from './lib/audio';
 import {BRAND} from './lib/brand';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
@@ -45,30 +42,6 @@ const STARS_KEY = 'dmb_class5_v1_stars';
 const LEVELS_KEY = 'dmb_class5_v1_levels';
 const LAST_LESSON_KEY = 'dmb_class5_v1_last';
 const STREAK_KEY = 'dmb_class5_v1_streak';
-
-const HEADER_SPEED_META: Record<
-  SpeechRate,
-  {label: string; toast: string; title: string; className: string}
-> = {
-  0.5: {
-    label: '0.5x',
-    toast: '🐢 వేగం: 0.5x (చాలా నెమ్మది)',
-    title: 'వేగం: నెమ్మది (0.5x) — మార్చడానికి నొక్కండి',
-    className: 'border-[#9ec8eb] bg-[#edf6ff] text-[#184f80] hover:bg-[#dceeff]',
-  },
-  1: {
-    label: '1x',
-    toast: '▶️ వేగం: 1x (పిల్లలకు అనుకూల సాధారణ వేగం)',
-    title: 'వేగం: సాధారణం (1x) — మార్చడానికి నొక్కండి',
-    className: 'border-[#b9dfc6] bg-[#eef8f1] text-[#1b7a45] hover:bg-[#dff1e5]',
-  },
-  1.5: {
-    label: '1.5x',
-    toast: '🐇 వేగం: 1.5x (కొంచెం వేగం)',
-    title: 'వేగం: వేగం (1.5x) — మార్చడానికి నొక్కండి',
-    className: 'border-[#f0c766] bg-[#fff8e1] text-[#6e4900] hover:bg-[#ffefc2]',
-  },
-};
 
 interface LastLessonState {
   lessonId: string;
@@ -109,7 +82,6 @@ function loadJson<T>(key: string, fallback: T): T {
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [muted, setMuted] = useState(isAppMuted);
-  const speech = useSpeechState();
   const [guideVisible, setGuideVisible] = useState(true);
   const [tab, setTab] = useState<TabId>('home');
   const [booksOpen, setBooksOpen] = useState(false);
@@ -557,28 +529,10 @@ export default function App() {
             </div>
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton />
             <PWAShareButton iconOnly />
             <OfflineIndicator />
-            {(() => {
-              const speedMeta = HEADER_SPEED_META[speech.rate] ?? HEADER_SPEED_META[1];
-              return (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = cycleSpeechRate();
-                    playChime('tap');
-                    showToast(HEADER_SPEED_META[next].toast);
-                  }}
-                  aria-label={`వాయిస్ వేగం ${speedMeta.label} — మార్చడానికి నొక్కండి`}
-                  title={speedMeta.title}
-                  className={`inline-flex h-9 min-w-[42px] shrink-0 items-center justify-center rounded-full border px-2 text-xs font-extrabold tabular-nums transition active:scale-95 cursor-pointer ${speedMeta.className}`}
-                >
-                  {speedMeta.label}
-                </button>
-              );
-            })()}
             <div className="relative">
               <button
                 type="button"
@@ -609,7 +563,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTab('profile')}
-              className="inline-flex items-center gap-1 rounded-full border-2 border-[#f0c64d] bg-[#fff5d6] px-2.5 sm:px-3 py-1 text-xs sm:text-sm font-extrabold text-[#5c3e00] cursor-pointer tabular-nums"
+              className="inline-flex items-center gap-1 rounded-full border-2 border-[#f0c64d] bg-[#fff5d6] px-3 py-1 text-xs sm:text-sm font-extrabold text-[#5c3e00] cursor-pointer tabular-nums"
               aria-label={`మొత్తం నక్షత్రాలు ${totalDone}`}
             >
               <span>⭐</span>

@@ -204,7 +204,7 @@ export const VoiceSettingsCard: React.FC<VoiceSettingsCardProps> = ({onToast}) =
 
           {SPEECH_RATES.length > 0 && (
             <p className="text-[10px] font-semibold text-[#5a7568]">
-              గమనిక: పై హెడర్‌లోని స్పీడ్ బటన్‌తో అన్ని పాఠాలు, పాటల వేగం ఒకేసారి మారుతుంది.
+              గమనిక: ఏదైనా సౌండ్ బాక్స్ పక్కనున్న స్పీడ్ బటన్‌తో అన్ని పాఠాలు, పాటల వేగం ఒకేసారి మారుతుంది.
             </p>
           )}
         </div>
