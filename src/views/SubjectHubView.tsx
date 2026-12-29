@@ -158,28 +158,12 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </div>
       </section>
 
-      {/* Semester Switcher (Sem-2 active now, Sem-1 ready for later) */}
+      {/* Semester Switcher (Sem-1 on left, Sem-2 on right; Sem-2 active by default) */}
       <div
         role="tablist"
         aria-label="సెమిస్టర్"
         className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#d6e4dc] bg-white p-1.5 shadow-sm"
       >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={semester === 'sem2'}
-          onClick={() => setSemester('sem2')}
-          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
-            semester === 'sem2'
-              ? 'bg-[#0d734c] text-white shadow-sm'
-              : 'text-[#2b5240] hover:bg-[#eef6f1]'
-          }`}
-        >
-          <span>సెమిస్టర్ – 2</span>
-          <span className={`text-[11px] tabular-nums ${semester === 'sem2' ? 'text-white/90' : 'text-[#5a7568]'}`}>
-            ({sem2Count > 0 ? sem2Count : 'ప్రస్తుతం'})
-          </span>
-        </button>
         <button
           type="button"
           role="tab"
@@ -194,6 +178,22 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           <span>సెమిస్టర్ – 1</span>
           <span className={`text-[11px] tabular-nums ${semester === 'sem1' ? 'text-white/90' : 'text-[#5a7568]'}`}>
             ({sem1Count > 0 ? sem1Count : 'త్వరలో'})
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={semester === 'sem2'}
+          onClick={() => setSemester('sem2')}
+          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+            semester === 'sem2'
+              ? 'bg-[#0d734c] text-white shadow-sm'
+              : 'text-[#2b5240] hover:bg-[#eef6f1]'
+          }`}
+        >
+          <span>సెమిస్టర్ – 2</span>
+          <span className={`text-[11px] tabular-nums ${semester === 'sem2' ? 'text-white/90' : 'text-[#5a7568]'}`}>
+            ({sem2Count > 0 ? sem2Count : 'ప్రస్తుతం'})
           </span>
         </button>
       </div>

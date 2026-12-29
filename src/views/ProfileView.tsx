@@ -13,6 +13,7 @@ import {
 import React, {useEffect, useRef, useState} from 'react';
 import {IdCardPreviewModal} from '../components/profile/IdCardPreviewModal';
 import {COLOR_SWATCHES, ProfileEditorModal} from '../components/profile/ProfileEditorModal';
+import {VoiceSettingsCard} from '../components/profile/VoiceSettingsCard';
 import {useStudentProfile} from '../hooks/useStudentProfile';
 import {BRAND} from '../lib/brand';
 import {formatStudentDob} from '../lib/idCardCanvas';
@@ -650,6 +651,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <span>మెయిన్ యాప్ లింక్ మాత్రమే షేర్ అవుతుంది — మీ వ్యక్తిగత వివరాలు సురక్షితంగా ఉంటాయి.</span>
         </p>
       </section>
+
+      {/* Optional Voice & Speed Settings */}
+      <VoiceSettingsCard onToast={onToast} />
 
       {/* Safe Inline Progress Reset */}
       <section className="rounded-[22px] border border-[#e3dce0] bg-white p-4">

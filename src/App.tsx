@@ -13,6 +13,7 @@ import {getTextbookLesson} from './data/textbookIndex';
 import {useSpeechState} from './hooks/useSpeechState';
 import {
   cycleSpeechRate,
+  getAvailableVoices,
   isAppMuted,
   setAppMuted,
   playChime,
@@ -51,19 +52,19 @@ const HEADER_SPEED_META: Record<
 > = {
   0.5: {
     label: '0.5x',
-    toast: '🐢 వేగం: 0.5x (నెమ్మది)',
+    toast: '🐢 వేగం: 0.5x (చాలా నెమ్మది)',
     title: 'వేగం: నెమ్మది (0.5x) — మార్చడానికి నొక్కండి',
     className: 'border-[#9ec8eb] bg-[#edf6ff] text-[#184f80] hover:bg-[#dceeff]',
   },
   1: {
     label: '1x',
-    toast: '▶️ వేగం: 1x (సాధారణం)',
+    toast: '▶️ వేగం: 1x (పిల్లలకు అనుకూల సాధారణ వేగం)',
     title: 'వేగం: సాధారణం (1x) — మార్చడానికి నొక్కండి',
     className: 'border-[#b9dfc6] bg-[#eef8f1] text-[#1b7a45] hover:bg-[#dff1e5]',
   },
   1.5: {
     label: '1.5x',
-    toast: '🐇 వేగం: 1.5x (వేగం)',
+    toast: '🐇 వేగం: 1.5x (కొంచెం వేగం)',
     title: 'వేగం: వేగం (1.5x) — మార్చడానికి నొక్కండి',
     className: 'border-[#f0c766] bg-[#fff8e1] text-[#6e4900] hover:bg-[#ffefc2]',
   },
@@ -127,6 +128,22 @@ export default function App() {
     loadJson<StreakState>(STREAK_KEY, {count: 0, lastDate: ''}),
   );
   const [toast, setToast] = useState<string | null>(null);
+  const [missingTeVoice, setMissingTeVoice] = useState(false);
+  const [voiceTipDismissed, setVoiceTipDismissed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    const check = () => {
+      const all = synth.getVoices();
+      if (all.length > 0) {
+        setMissingTeVoice(getAvailableVoices('te-IN').length === 0);
+      }
+    };
+    check();
+    synth.addEventListener?.('voiceschanged', check);
+    return () => synth.removeEventListener?.('voiceschanged', check);
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowSplash(false), 1850);
@@ -602,6 +619,28 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-[5px] w-full bg-[#138808]" />
       </header>
+
+      {/* Gentle tip only when device has loaded voices but lacks Telugu TTS */}
+      {missingTeVoice && !voiceTipDismissed && (
+        <div
+          role="status"
+          className="mx-auto mt-2 w-full max-w-[720px] px-3"
+        >
+          <div className="flex items-start justify-between gap-2 rounded-2xl border border-[#f0c766] bg-[#fff8dc] px-3.5 py-2.5 text-xs font-bold text-[#6b4700] shadow-sm">
+            <span>
+              తెలుగు వాయిస్ కోసం: <strong>Settings → Text-to-speech → Google → Install voice data → తెలుగు</strong> ఇన్‌స్టాల్ చేయండి.
+            </span>
+            <button
+              type="button"
+              onClick={() => setVoiceTipDismissed(true)}
+              aria-label="సూచన దాచు"
+              className="shrink-0 rounded-full px-2 py-0.5 text-sm font-extrabold text-[#6b4700] hover:bg-[#ffefc2] cursor-pointer"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[720px] flex-1 px-3 pt-4 pb-44">

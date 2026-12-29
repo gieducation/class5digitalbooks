@@ -19,6 +19,70 @@ export type SpeechStatus = 'idle' | 'playing' | 'paused';
 export const SPEECH_RATES = [0.5, 1, 1.5] as const;
 export type SpeechRate = (typeof SPEECH_RATES)[number];
 
+// Calm, kid-friendly TTS speeds matching the AP TaRL reference app (0.55 slow, 0.8 normal, 1.1 fast).
+// MP3 patriotic songs keep exact 0.5x / 1x / 1.5x with preservesPitch enabled.
+const TTS_RATE_MAP: Record<SpeechRate, number> = {
+  0.5: 0.55,
+  1: 0.8,
+  1.5: 1.1,
+};
+
+const VOICE_PREFS_KEY = 'dmb_voice_prefs_v1';
+type VoicePrefs = {te?: string; en?: string};
+
+function loadVoicePrefs(): VoicePrefs {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(VOICE_PREFS_KEY);
+    return raw ? (JSON.parse(raw) as VoicePrefs) : {};
+  } catch {
+    return {};
+  }
+}
+
+let voicePrefs: VoicePrefs = loadVoicePrefs();
+
+export function getPreferredVoiceURI(lang: 'te-IN' | 'en-IN'): string {
+  return (lang.startsWith('te') ? voicePrefs.te : voicePrefs.en) ?? '';
+}
+
+export function setPreferredVoiceURI(lang: 'te-IN' | 'en-IN', uri: string): void {
+  const key = lang.startsWith('te') ? 'te' : 'en';
+  voicePrefs = {...voicePrefs, [key]: uri || undefined};
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(VOICE_PREFS_KEY, JSON.stringify(voicePrefs));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function getAvailableVoices(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const prefix = lang.startsWith('te') ? 'te' : 'en';
+  return window.speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.toLowerCase().startsWith(prefix))
+    .sort((a, b) => scoreVoice(b, lang) - scoreVoice(a, lang));
+}
+
+export function getTtsRateFor(rate: SpeechRate): number {
+  return TTS_RATE_MAP[rate] ?? 0.8;
+}
+
+function normalizeSpeechText(text: string, lang: 'te-IN' | 'en-IN'): string {
+  if (!lang.startsWith('te')) return text;
+  return text
+    .replace(/\+/g, ' ప్లస్ ')
+    .replace(/[−–]/g, ' మైనస్ ')
+    .replace(/×/g, ' ఇంటూ ')
+    .replace(/÷/g, ' భాగించు ')
+    .replace(/=/g, ' సమానం ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export interface SpeechSnapshot {
   status: SpeechStatus;
   sourceId: string | null;
@@ -198,25 +262,6 @@ function clearPauseTimer(): void {
   }
 }
 
-const PREFERRED_VOICE_HINTS = [
-  'google',
-  'natural',
-  'neural',
-  'enhanced',
-  'premium',
-  'shruti',
-  'neerja',
-  'heera',
-  'veena',
-  'kajal',
-  'aditi',
-  'lekha',
-  'samantha',
-  'aria',
-  'jenny',
-  'zira',
-];
-
 function scoreVoice(voice: SpeechSynthesisVoice, lang: 'te-IN' | 'en-IN'): number {
   const vLang = voice.lang.toLowerCase();
   const targetLang = lang.toLowerCase();
@@ -224,26 +269,22 @@ function scoreVoice(voice: SpeechSynthesisVoice, lang: 'te-IN' | 'en-IN'): numbe
   const vName = voice.name.toLowerCase();
 
   let score = 0;
-  if (vLang === targetLang) {
+  // Strong preference for Indian Telugu (te-IN) and Indian English (en-IN) — matching Andhra classroom accents.
+  if (vLang === targetLang || (targetPrefix === 'te' && /^te[-_]in/.test(vLang)) || (targetPrefix === 'en' && /^en[-_]in/.test(vLang))) {
     score += 100;
   } else if (targetPrefix === 'en' && (vLang === 'en-gb' || vLang === 'en-us')) {
-    score += 65;
+    score += 45;
   } else if (vLang.startsWith(targetPrefix)) {
-    score += 50;
+    score += 40;
   } else {
     return -1;
   }
 
-  // Prefer natural, clear, child-friendly voices when multiple options exist.
-  if (PREFERRED_VOICE_HINTS.some((hint) => vName.includes(hint))) {
+  // Prefer Google's natural Indian/Telugu voices when available on Android Chrome & desktop.
+  if (vName.includes('google')) {
+    score += 30;
+  } else if (vName.includes('natural') || vName.includes('neural') || vName.includes('enhanced')) {
     score += 20;
-  }
-  if (vName.includes('female') || vName.includes('woman') || vName.includes('girl')) {
-    score += 8;
-  }
-  // Prefer local offline-capable voices slightly on mobile devices for zero latency.
-  if (voice.localService) {
-    score += 5;
   }
   return score;
 }
@@ -251,6 +292,12 @@ function scoreVoice(voice: SpeechSynthesisVoice, lang: 'te-IN' | 'en-IN'): numbe
 function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
   const voices = window.speechSynthesis.getVoices();
+  const preferredUri = getPreferredVoiceURI(lang);
+  if (preferredUri) {
+    const manual = voices.find((v) => v.voiceURI === preferredUri);
+    if (manual) return manual;
+  }
+
   let best: SpeechSynthesisVoice | undefined;
   let bestScore = -1;
   for (const voice of voices) {
@@ -261,6 +308,11 @@ function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined
     }
   }
   return best;
+}
+
+export function getBestVoiceLabel(lang: 'te-IN' | 'en-IN'): string {
+  const best = getBestVoice(lang);
+  return best ? `${best.name} (${best.lang})` : '';
 }
 
 function applyPreservesPitch(el: HTMLAudioElement): void {
@@ -366,12 +418,13 @@ function speakChunkAt(index: number, activeSession: number): void {
   });
 
   try {
-    const utter = new SpeechSynthesisUtterance(chunks[index]);
+    const spoken = normalizeSpeechText(chunks[index], currentLang);
+    const utter = new SpeechSynthesisUtterance(spoken);
     utter.lang = match ? match.lang : currentLang;
     if (match) utter.voice = match;
-    utter.rate = currentRate;
-    // Slightly warmer, clearer pitch that feels friendly for primary school kids.
-    utter.pitch = currentLang.startsWith('te') ? 1.1 : 1.08;
+    utter.rate = getTtsRateFor(currentRate);
+    // Natural default pitch (1.0), matching the kid-friendly reference app.
+    utter.pitch = 1;
 
     utter.onend = () => {
       if (activeSession !== sessionId) return;
